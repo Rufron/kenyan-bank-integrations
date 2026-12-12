@@ -21,6 +21,9 @@ extend_doctype_class = {
     "Payment Entry": "banking_integration.overrides.payment_entry.PaymentEntryMixin",
 }
 
+# Auto Reconcile also matches Payment Entries by Bank Reference (the bank's FT), not only Reference No.
+get_matching_queries = ["banking_integration.services.reconciliation_matching.get_matching_queries"]
+
 doc_events = {
     "Payment Entry": {
         "on_submit": (

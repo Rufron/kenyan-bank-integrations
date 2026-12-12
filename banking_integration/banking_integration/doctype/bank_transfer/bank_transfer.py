@@ -130,27 +130,23 @@ class BankTransfer(Document):
         self.fill_payment_entry_reference()
 
     def fill_payment_entry_reference(self):
-        """Stamp the bank's reference on the originating Payment Entry once the transfer succeeds."""
+        """Stamp the bank's reference on the originating Payment Entry's Bank Reference once the transfer succeeds.
+
+        Reference No stays the user's own reference; reconciliation also matches on Bank Reference
+        (services/reconciliation_matching.py).
+        """
         payment_entry = self.payment_entry or (
             self.reference_name if self.reference_doctype == "Payment Entry" else None
         )
-        reference_no = self.bank_reference or self.transaction_reference
+        bank_reference = self.bank_reference or self.transaction_reference
 
-        if self.status != "Successful" or not payment_entry or not reference_no:
+        if self.status != "Successful" or not payment_entry or not bank_reference:
             return
 
-        # Never overwrite a reference someone already entered.
-        if frappe.db.get_value("Payment Entry", payment_entry, "reference_no"):
+        if frappe.db.get_value("Payment Entry", payment_entry, "custom_bank_reference"):
             return
 
-        frappe.db.set_value(
-            "Payment Entry",
-            payment_entry,
-            {
-                "reference_no": reference_no,
-                "reference_date": frappe.utils.today(),
-            },
-        )
+        frappe.db.set_value("Payment Entry", payment_entry, "custom_bank_reference", bank_reference)
         # db.set_value skips realtime events; tell any open Payment Entry form to reload.
         frappe.get_doc("Payment Entry", payment_entry).notify_update()
 
