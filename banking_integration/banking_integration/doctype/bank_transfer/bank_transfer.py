@@ -505,10 +505,14 @@ def approve_and_send(
 
 @frappe.whitelist()
 def reset_approver_authenticator(user: str):
-    """System Manager clears an approver's linked phone; they re-link on their next Approve & Send."""
+    """A System Manager who is also a Bank Transfer Approver clears an approver's linked phone.
+
+    The approver re-links on their next Approve & Send.
+    """
     from frappe.utils.password import remove_encrypted_password
 
     frappe.only_for("System Manager")
+    frappe.only_for(APPROVER_ROLE)
     remove_encrypted_password("User", user, SECRET_FIELD)
     frappe.cache.delete_value(f"bank_transfer_setup_secret:{user}")
     _alert_authenticator_change(user, _("reset"))

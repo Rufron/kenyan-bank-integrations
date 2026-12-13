@@ -1,0 +1,25 @@
+{
+ "app": "banking_integration",
+ "bg_color": "blue",
+ "creation": "2026-12-14 01:21:32.984000",
+ "docstatus": 0,
+ "doctype": "Desktop Icon",
+ "hidden": 0,
+ "icon": "landmark",
+ "icon_type": "Link",
+ "idx": 0,
+ "label": "Banking Integration",
+ "link_to": "Banking Integration",
+ "link_type": "Workspace Sidebar",
+ "modified": "2026-12-14 01:44:04.072999",
+ "modified_by": "Administrator",
+ "name": "Banking Integration",
+ "owner": "Administrator",
+ "restrict_removal": 0,
+ "roles": [
+  {
+   "role": "Banking Integration User"
+  }
+ ],
+ "standard": 1
+}

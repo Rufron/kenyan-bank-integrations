@@ -1,0 +1,39 @@
+{
+ "app": "banking_integration",
+ "charts": [],
+ "content": "[{\"id\": \"bin_block_1\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Banking Integration Navigation\", \"col\": 12}}]",
+ "creation": "2026-12-14 01:27:14.497797",
+ "custom_blocks": [
+  {
+   "custom_block_name": "Banking Integration Navigation",
+   "label": "Banking Integration Navigation"
+  }
+ ],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "landmark",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Banking Integration",
+ "link_type": "DocType",
+ "links": [],
+ "modified": "2026-12-14 01:44:04.001379",
+ "modified_by": "Administrator",
+ "module": "Banking Integration",
+ "name": "Banking Integration",
+ "number_cards": [],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "Banking Integration User"
+  }
+ ],
+ "sequence_id": 0.0,
+ "shortcuts": [],
+ "title": "Banking Integration",
+ "type": "Workspace"
+}

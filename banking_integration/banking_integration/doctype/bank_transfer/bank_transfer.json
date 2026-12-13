@@ -355,7 +355,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-11-12 09:21:48.807930",
+ "modified": "2026-12-14 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "Banking Integration",
  "name": "Bank Transfer",
@@ -378,6 +378,13 @@
    "report": 1,
    "print": 1,
    "role": "Bank Transfer Approver"
+  },
+  {
+   "role": "Banking Integration User",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "permlevel": 0
   }
  ],
  "row_format": "Dynamic",

@@ -47,7 +47,8 @@ fixtures = [
             ["dt", "in", ["Payment Entry", "Bank Account"]]
         ],
     },
-    {"dt": "Role", "filters": [["name", "=", "Bank Transfer Approver"]]},
+    {"dt": "Role", "filters": [["name", "in", ["Bank Transfer Approver", "Banking Integration User"]]]},
+    {"dt": "Custom HTML Block", "filters": [["name", "=", "Banking Integration Navigation"]]},
 ]
 
 # Apps
