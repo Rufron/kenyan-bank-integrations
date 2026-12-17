@@ -912,9 +912,7 @@ def _build_stanbic_eft_payload(
         "ExchangeRate": "",
         "CreditAmount": str(doc.amount),
         "CreditCurrency": doc.currency or "KES",
-        "PaymentDetails": " ".join(
-            (doc.description or "EFT Payment").split()
-        )[:35],
+        "PaymentDetails": _stanbic_narrative(doc, "EFT Payment"),
         "FxDealId": "",
         "Execute": "1",
         "PaymentType": "SBK.BCB.EFT.CREDIT",
@@ -930,9 +928,25 @@ def _stanbic_mobile(number):
     return digits
 
 
+def _stanbic_narrative(doc, default_narrative):
+    """Narration for every Stanbic narrative field: the Payment Entry's Reference No first, so the supplier sees it.
+
+    T24 rejects narration over ~35 chars or with newlines ("TOO MANY CHARACTERS", error 999),
+    so whitespace is collapsed and the text capped. The description follows if there is room.
+    """
+    reference_no = ""
+    payment_entry = doc.get("payment_entry") or (
+        doc.reference_name if doc.reference_doctype == "Payment Entry" else None
+    )
+    if payment_entry:
+        reference_no = frappe.db.get_value("Payment Entry", payment_entry, "reference_no") or ""
+    text = f"{reference_no} {doc.description or ('' if reference_no else default_narrative)}"
+    return " ".join(text.split())[:35]
+
+
 def _stanbic_common(doc, reference, default_narrative):
     """Fields shared by Stanbic's Pesalink, SWIFT and mobile payment requests."""
-    narrative = " ".join((doc.description or default_narrative).split())[:35]
+    narrative = _stanbic_narrative(doc, default_narrative)
     return narrative, {
         "requestedExecutionDate": frappe.utils.today(),
         "dbsReferenceId": reference,
@@ -1055,7 +1069,7 @@ def _build_stanbic_internal_transfer_payload(
     reference,
 ):
     """Stanbic-to-Stanbic payment (stanbic-payments API). The debit account comes from the API key."""
-    narrative = " ".join((doc.description or "Internal Transfer").split())[:35]
+    narrative = _stanbic_narrative(doc, "Internal Transfer")
 
     return {
         "originatorAccount": {
@@ -1094,11 +1108,7 @@ def _build_stanbic_rtgs_payload(
     Build the Stanbic RTGS payment payload.
     """
 
-    # T24 rejects payment details over ~35 chars / with newlines
-    # ("TOO MANY CHARACTERS", error 999), so collapse whitespace and cap.
-    narrative = " ".join(
-        (doc.description or "RTGS Payment").split()
-    )[:35]
+    narrative = _stanbic_narrative(doc, "RTGS Payment")
 
     # T24 blanks DEBIT.THEIR.REF if the originator mobile is empty and
     # rejects with "INPUT MISSING", so stop before sending.
